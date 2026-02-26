@@ -22,7 +22,7 @@ function Footer () {
                     </div>
                     <div>
                         <h4 className="font-bold mb-2">Contactez-Nous</h4>
-                        <p>+261 38 73 306 27</p>
+                        <p>+261 38 37 930 53</p>
                         <p>www.sprayacad.com</p>
                     </div>
                     <div>

@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom"; // 1. Décommenté et utilisé
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Header from "./Acceuil Principal/Header";
 import Footer from "./Acceuil Principal/Footer";
 import HomePage from "./pages/HomePage";
@@ -11,68 +11,49 @@ import RegisterPage from "./pages/RegisterPage";
 import HeaderConnexion from "./pages/headerConnexion";
 import { AuthProvider } from "./AuthContext";
 import DashboardPage from "./pages/DashboardPage";
-import EtudiantDashboard from "./pages/EtudiantDashboard";
-import FormateurDashboard from "./pages/FormateurDashboard";
-import AdminDashboard from "./pages/AdminDashboard";
-// import ParticuleBody from "./particlebody";
-
-
-
-
-// Nouveau composant pour regrouper les pages qui ont le même Header/Footer
-const DefaultLayout = () => (
-    <div className="flex flex-col min-h-screen">
-        <Header />
-  
-        <Routes>
-            {/* L'accueil regroupe toutes les sections de la page principale */}
-            <Route path="/" element={
-                <>
-                    <section id="Acceuil"><HomePage /></section>
-                    <section id="Formation"><Formations /></section>
-                    <section id="Contact"><ContactPage /></section>
-                </>
-            } />
-          
-        </Routes>
-
-        <Footer />
-        <ScrollToTopButton />
-    </div>
-
-);
-
-const Layout = () => (
-    <div className="flex flex-col min-h-screen">
-        <HeaderConnexion />
-   
-        <ScrollToTopButton />
-    </div>
-
-);
+import AdminDashboard from "./pages/AdminDasboard/AdminDashboard";
+import EtudiantDashboard from "./pages/EtudiantDashboard/EtudiantDashboard";
+import FormateurDashboard from "./pages/FormateurDashboard/FormateurDashboard";
+import Catalogue from "./pages/Catalogues";
+import InscriptionForm from "./pages/InscriptionForm";
+import WaitingApproval from "./pages/WaitingApproval";
 
 function App () {
   return (
-    <>
-        <AuthProvider >
-            <Router>
-                <Routes>
-                    
-                    <Route path="/*" element={<DefaultLayout />} />
-                    
-                    <Route path="/signin" element={<LoginPage />} />
-                    <Route path="/signup" element={<RegisterPage />} />
-                    <Route path="/dashboard" element={<DashboardPage /> } />
+    <AuthProvider>
+      <Router>
+        <Routes>
 
-                    <Route path="/dashboard/etudiant" element={<EtudiantDashboard />} />
-                    <Route path="/dashboard/formateur" element={<FormateurDashboard />} />
-                    <Route path="/dashboard/admin" element={<AdminDashboard />} />
+          <Route
+            path="/"
+            element={
+              <>
+                <Header />
+                <section id="Acceuil"><HomePage /></section>
+                <section id="Formation"><Catalogue /></section>
+                <section id="Contact"><ContactPage /></section>
+                <Footer />
+                <ScrollToTopButton />
+              </>
+            }
+          />
 
+          <Route path="/signin" element={<LoginPage />} />
+          <Route path="/signup" element={<RegisterPage />} />
 
-                </Routes>
-            </Router>
-        </AuthProvider>
-    </>
-  )
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/dashboard/admin" element={<AdminDashboard />} />
+          <Route path="/dashboard/etudiant" element={<EtudiantDashboard />} />
+          <Route path="/dashboard/formateur" element={<FormateurDashboard />} />
+
+          <Route path="/catalogue" element={<Catalogue />} />
+          <Route path="/inscription" element={<InscriptionForm />} />
+          <Route path="/waiting-approval" element={<WaitingApproval />} />
+
+        </Routes>
+      </Router>
+    </AuthProvider>
+  );
 }
+
 export default App;

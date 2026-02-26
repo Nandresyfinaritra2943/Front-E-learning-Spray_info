@@ -1,7 +1,8 @@
 import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import AuthContext from "../AuthContext";
-import DashboardLayout from "../components/DashboardLayout"; 
+import AuthContext from "../../AuthContext";
+// import DashboardLayout from "../components/DashboardLayout"; 
+import EtudiantLayout from "./EtudiantLayout";
 
 export default function EtudiantDashboard() {
   const user = JSON.parse(localStorage.getItem("user"));
@@ -36,8 +37,8 @@ export default function EtudiantDashboard() {
   );
 
   return (
-      <DashboardLayout>
+      <EtudiantLayout >
           {dashboardContent}
-      </DashboardLayout>
+      </EtudiantLayout>
   );
 }

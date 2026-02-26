@@ -1,11 +1,20 @@
 import React, {useState} from "react";
 import { Link } from 'react-router-dom'; 
 // import { Link as ScrollLink } from 'react-scroll'; 
+import { Users, ChevronDown } from "lucide-react";
+
 
 function HeaderConnexion() {
 
     const [isOpen, setIsOpen] = useState(false);
     const closeMenu = () => setIsOpen(false);
+
+    const [isHamburgerOpen, setIsHamburgerOpen] = useState(false);
+    const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+    
+    const toggleUserMenu = () => setIsUserMenuOpen(!isUserMenuOpen);
+    const toggleHamburger = () => setIsHamburgerOpen(!isHamburgerOpen);
+    const closeMenus = () => { setIsHamburgerOpen(false); setIsUserMenuOpen(false); }
 
     return (
         <>
@@ -22,15 +31,30 @@ function HeaderConnexion() {
                         
                     </div>
 
-                    <div className="hidden md:flex items-center space-x-4">
+                    <div className="hidden md:flex items-center space-x-4 relative">
                     
                         {/* Ces liens pointent vers de nouvelles pages (URLs) -> utilise Link */}
-                        <Link to="/signin" className="text-gray-700 bg-green-100 px-4 py-2 rounded-md hover:text-blue-600 font-medium cursor-pointer">
+                        {/* <Link to="/signin" className="text-gray-700 bg-green-100 px-4 py-2 rounded-md hover:text-blue-600 font-medium cursor-pointer">
                             Se connecter
                         </Link>
                         <Link to="/signup" className="text-gray-700 bg-red-100 px-4 py-2 rounded-md hover:text-blue-600 font-medium cursor-pointer">
                             S'inscrire
-                        </Link>
+                        </Link> */}
+                        <button onClick={toggleUserMenu} className="flex items-center gap-1 p-2 rounded-md hover:bg-gray-100 transition-colors">
+                            <Users className="w-6 h-6 text-gray-700" />
+                            <ChevronDown className={`w-4 h-4 text-gray-700 transition-transform duration-300 ${isUserMenuOpen ? "rotate-180" : "rotate-0"}`} />
+                        </button>
+
+                        {isUserMenuOpen && (
+                            <div className="absolute top-full right-0 mt-2 w-40 bg-gray-50 shadow-lg rounded-md flex flex-col gap-2 p-2 z-50 animate-slideDown">
+                                <Link to="/signin" className="text-gray-700 bg-green-100 px-4 py-2 rounded-md hover:bg-green-200 font-medium transition-colors">
+                                    Se connecter
+                                </Link>
+                                <Link to="/signup" className="text-gray-700 bg-red-100 px-4 py-2 rounded-md hover:bg-red-200 font-medium transition-colors">
+                                    S'inscrire
+                                </Link>
+                            </div>
+                        )}
                         <Link 
                             to="/" 
                             className="mt-8 text-blue-700 hover:text-blue-900 font-medium flex text-right"
